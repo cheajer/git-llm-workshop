@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Development Process</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="sidenav" id="sidenav">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-text">Dev Process Intro</span>
+    </div>
+    <ul>
+      <li><a href="#intro" class="active">Introduction</a></li>
+      <li class="nav-section">Part 1 — Git</li>
+      <li><a href="#what-is-git">Version control</a></li>
+      <li><a href="#concepts">Core concepts</a></li>
+      <li><a href="#workflow">The workflow</a></li>
+      <li><a href="#commands">Common commands</a></li>
+      <li><a href="#branching">Branching &amp; merging</a></li>
+      <li><a href="#collaboration">Collaboration</a></li>
+      <li class="nav-section">Part 2 — LLMs</li>
+      <li><a href="#what-is-llm">What is an LLM</a></li>
+      <li><a href="#tokens">Tokens</a></li>
+      <li><a href="#prediction">Next-token prediction</a></li>
+      <li><a href="#model-types">Types of models</a></li>
+      <li><a href="#vendors">Who makes what</a></li>
+      <li><a href="#limitations">What LLMs are not</a></li>
+      <li><a href="#workarounds">Working with the limits</a></li>
+      <li><a href="#summary">Summary</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section id="intro" class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">An interactive primer</span>
+        <h1>Introduction to Development Process</h1>
+        <p class="lede">Two technologies behind modern software — <strong>Git</strong> and <strong>LLMs</strong>.</p>
+        <div class="hero-cards">
+          <a href="#what-is-git" class="hero-card">
+            <span class="hero-card-num">01</span>
+            <h3>Git &amp; Version Control</h3>
+            <p>How developers track changes and collaborate.</p>
+          </a>
+          <a href="#what-is-llm" class="hero-card">
+            <span class="hero-card-num">02</span>
+            <h3>How LLMs Work</h3>
+            <p>A look inside a language model.</p>
+          </a>
+        </div>
+      </div>
+      <div class="hero-bg"></div>
+    </section>
+
+    <!-- PART 1 -->
+    <section id="what-is-git" class="section">
+      <span class="part-tag">Part One · Git</span>
+      <h2>What is Version Control?</h2>
+      <p class="section-lede">A system that records every change to your code.</p>
+      <div class="bullets">
+        <div class="bullet"><span class="bullet-icon">↶</span><div><strong>Time travel.</strong> Revert to any previous state.</div></div>
+        <div class="bullet"><span class="bullet-icon">👤</span><div><strong>Attribution.</strong> Who changed what, when.</div></div>
+        <div class="bullet"><span class="bullet-icon">⚙</span><div><strong>Collaboration.</strong> Many devs, no overwrites.</div></div>
+        <div class="bullet"><span class="bullet-icon">🧪</span><div><strong>Safety net.</strong> Experiment without fear.</div></div>
+        <div class="bullet"><span class="bullet-icon">★</span><div><strong>Git.</strong> The standard since 2005.</div></div>
+      </div>
+    </section>
+
+    <section id="concepts" class="section alt">
+      <span class="part-tag">Part One · Git</span>
+      <h2>The Three Core Concepts</h2>
+      <p class="section-lede">Almost everything in Git is built from these.</p>
+      <div class="concept-grid">
+        <div class="concept">
+          <div class="concept-glyph">
+            <svg viewBox="0 0 60 60" width="48" height="48"><path d="M10 15 h40 v35 h-40 z M10 15 l8 -8 h32 v8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Repository</h3>
+          <p>The tracked project plus its full history.</p>
+        </div>
+        <div class="concept">
+          <div class="concept-glyph">
+            <svg viewBox="0 0 60 60" width="48" height="48"><circle cx="30" cy="30" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="30" cy="30" r="4" fill="currentColor"/><line x1="6" y1="30" x2="18" y2="30" stroke="currentColor" stroke-width="2.5"/><line x1="42" y1="30" x2="54" y2="30" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3>Commit</h3>
+          <p>A snapshot in time. ID, author, message.</p>
+        </div>
+        <div class="concept">
+          <div class="concept-glyph">
+            <svg viewBox="0 0 60 60" width="48" height="48"><circle cx="14" cy="30" r="4" fill="currentColor"/><circle cx="46" cy="14" r="4" fill="currentColor"/><circle cx="46" cy="46" r="4" fill="currentColor"/><path d="M18 30 Q32 30 42 16 M18 30 Q32 30 42 44" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3>Branch</h3>
+          <p>An independent line of work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section">
+      <span class="part-tag">Part One · Git</span>
+      <h2>The Git Workflow</h2>
+      <p class="section-lede">Code moves through three areas. Click a stage.</p>
+
+      <div class="workflow" id="workflow">
+        <button class="wf-stage" data-stage="working" aria-pressed="true">
+          <span class="wf-num">1</span>
+          <h3>Working Directory</h3>
+          <p>Files you're editing</p>
+        </button>
+        <div class="wf-arrow">
+          <svg viewBox="0 0 80 24" width="80" height="24"><path d="M2 12 H70 M62 4 L74 12 L62 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <code>git add</code>
+        </div>
+        <button class="wf-stage" data-stage="staging">
+          <span class="wf-num">2</span>
+          <h3>Staging Area</h3>
+          <p>Changes queued for commit</p>
+        </button>
+        <div class="wf-arrow">
+          <svg viewBox="0 0 80 24" width="80" height="24"><path d="M2 12 H70 M62 4 L74 12 L62 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <code>git commit</code>
+        </div>
+        <button class="wf-stage" data-stage="repo">
+          <span class="wf-num">3</span>
+          <h3>Repository</h3>
+          <p>Permanent history</p>
+        </button>
+      </div>
+
+      <div class="wf-detail" id="wf-detail">
+        <h4 id="wf-detail-title">Working Directory</h4>
+        <p id="wf-detail-body">Your project folder on disk. Edit freely — Git saves nothing until you ask.</p>
+      </div>
+    </section>
+
+    <section id="commands" class="section alt">
+      <span class="part-tag">Part One · Git</span>
+      <h2>Commands You'll Use Every Day</h2>
+      <p class="section-lede">Hover to see what each does.</p>
+      <div class="command-grid">
+        <div class="cmd"><code>git init</code><span>Start a new repo</span></div>
+        <div class="cmd"><code>git clone &lt;url&gt;</code><span>Copy a remote repo locally</span></div>
+        <div class="cmd"><code>git status</code><span>What's changed</span></div>
+        <div class="cmd"><code>git add &lt;file&gt;</code><span>Stage a file</span></div>
+        <div class="cmd"><code>git commit -m "msg"</code><span>Save staged changes</span></div>
+        <div class="cmd"><code>git push</code><span>Send commits to remote</span></div>
+        <div class="cmd"><code>git pull</code><span>Get changes from remote</span></div>
+        <div class="cmd"><code>git log</code><span>View commit history</span></div>
+        <div class="cmd"><code>git branch &lt;name&gt;</code><span>Create a branch</span></div>
+        <div class="cmd"><code>git checkout &lt;name&gt;</code><span>Switch branches</span></div>
+        <div class="cmd"><code>git merge &lt;name&gt;</code><span>Combine branches</span></div>
+        <div class="cmd"><code>git diff</code><span>Show line-by-line changes</span></div>
+      </div>
+    </section>
+
+    <section id="branching" class="section">
+      <span class="part-tag">Part One · Git</span>
+      <h2>Branching &amp; Merging</h2>
+      <p class="section-lede">Work in parallel, then bring it back together.</p>
+
+      <div class="branch-demo">
+        <svg id="branch-svg" viewBox="0 0 800 280" preserveAspectRatio="xMidYMid meet">
+          <line x1="40" y1="200" x2="760" y2="200" stroke="#1f3a5f" stroke-width="3"/>
+          <g id="main-commits">
+            <circle cx="100" cy="200" r="14" fill="#1f3a5f" data-commit="m1"/>
+            <circle cx="200" cy="200" r="14" fill="#1f3a5f" data-commit="m2"/>
+          </g>
+          <text x="40" y="240" font-size="14" fill="#1f3a5f" font-weight="600">main</text>
+
+          <g id="feature-group" opacity="0">
+            <path d="M200 200 Q260 200 280 120 L520 120 Q540 120 600 200" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="600" stroke-dashoffset="600" id="feature-path"/>
+            <circle cx="320" cy="120" r="14" fill="#e67e22" opacity="0" data-commit="f1"/>
+            <circle cx="420" cy="120" r="14" fill="#e67e22" opacity="0" data-commit="f2"/>
+            <circle cx="520" cy="120" r="14" fill="#e67e22" opacity="0" data-commit="f3"/>
+            <text x="280" y="100" font-size="14" fill="#e67e22" font-weight="600">feature branch</text>
+          </g>
+
+          <circle cx="640" cy="200" r="14" fill="#1f3a5f" opacity="0" id="merge-commit"/>
+          <circle cx="640" cy="200" r="20" fill="none" stroke="#e67e22" stroke-width="2" opacity="0" id="merge-ring"/>
+        </svg>
+
+        <div class="branch-controls">
+          <button id="branch-step" class="btn primary">Next step →</button>
+          <button id="branch-reset" class="btn ghost">Reset</button>
+        </div>
+
+        <div class="branch-narration" id="branch-narration">
+          <strong>Step 0.</strong> Two commits on <code>main</code>.
+        </div>
+      </div>
+    </section>
+
+    <section id="collaboration" class="section alt">
+      <span class="part-tag">Part One · Git</span>
+      <h2>Remote Repositories &amp; Collaboration</h2>
+      <p class="section-lede">How teams work together.</p>
+      <div class="collab-grid">
+        <div class="collab"><h3>Remote Hosting</h3><p><strong>GitHub</strong>, <strong>GitLab</strong>, <strong>Bitbucket</strong> — the shared central copy.</p></div>
+        <div class="collab"><h3>Pull Requests</h3><p>Proposed changes, reviewed before merging.</p></div>
+        <div class="collab"><h3>Code Review</h3><p>A teammate reads the diff and approves.</p></div>
+        <div class="collab"><h3>Continuous Integration</h3><p>Automated tests on every change.</p></div>
+      </div>
+    </section>
+
+    <!-- PART 2 DIVIDER -->
+    <section class="divider">
+      <span class="eyebrow">Part Two</span>
+      <h2>How Large Language Models Work</h2>
+      <p>The technology behind Claude, ChatGPT, and the rest.</p>
+    </section>
+
+    <section id="what-is-llm" class="section">
+      <span class="part-tag">Part Two · LLMs</span>
+      <h2>What is a Large Language Model?</h2>
+      <p class="section-lede">A statistical pattern-matcher trained on huge amounts of text.</p>
+      <div class="bullets">
+        <div class="bullet"><span class="bullet-icon">🧠</span><div><strong>A neural network</strong> with billions of parameters.</div></div>
+        <div class="bullet"><span class="bullet-icon">🎯</span><div><strong>Predicts the next token</strong> given everything before it.</div></div>
+        <div class="bullet"><span class="bullet-icon">✨</span><div><strong>Rich behavior emerges</strong> from that one objective.</div></div>
+        <div class="bullet"><span class="bullet-icon">🤖</span><div><strong>Examples:</strong> Claude, GPT, Gemini, Llama.</div></div>
+        <div class="bullet"><span class="bullet-icon">∑</span><div><strong>Under the hood:</strong> math applied to text.</div></div>
+      </div>
+    </section>
+
+    <section id="tokens" class="section alt">
+      <span class="part-tag">Part Two · LLMs</span>
+      <h2>Tokens: The Atoms of Language</h2>
+      <p class="section-lede">LLMs don't see words — they see tokens. Type below.</p>
+
+      <div class="tokenizer">
+        <label for="token-input">Input text</label>
+        <input id="token-input" type="text" value="The cat sat on the mat." maxlength="120" />
+        <div class="token-output" id="token-output"></div>
+        <div class="token-stats" id="token-stats"></div>
+      </div>
+
+      <div class="info-box">
+        <p><strong>Note:</strong> a toy splitter for illustration. Real tokenizers use vocabularies of ~100,000 tokens. A typical English word is ~1.3 tokens.</p>
+      </div>
+    </section>
+
+    <section id="prediction" class="section">
+      <span class="part-tag">Part Two · LLMs</span>
+      <h2>One Idea Drives Everything: Next-Token Prediction</h2>
+      <p class="section-lede">Predict the next token. Repeat. Pick a prompt.</p>
+
+      <div class="predict-demo">
+        <div class="predict-prompts">
+          <button class="btn ghost prompt-btn active" data-prompt="capital">"The capital of France is …"</button>
+          <button class="btn ghost prompt-btn" data-prompt="roses">"Roses are red, violets are …"</button>
+          <button class="btn ghost prompt-btn" data-prompt="code">"function add(a, b) { return …"</button>
+        </div>
+
+        <div class="predict-display">
+          <div class="predict-prompt" id="predict-prompt">The capital of France is</div>
+          <div class="predict-cursor">▎</div>
+        </div>
+
+        <h4>Probability distribution:</h4>
+        <div class="predict-bars" id="predict-bars"></div>
+
+        <p class="predict-note">Pick a token, append it, predict again. A full response is just this loop.</p>
+      </div>
+    </section>
+
+    <section id="model-types" class="section alt">
+      <span class="part-tag">Part Two · LLMs</span>
+      <h2>Different Models, Different Jobs</h2>
+      <p class="section-lede">Match the model to the task.</p>
+      <div class="collab-grid">
+        <div class="collab"><h3>Flagship</h3><p>Hardest problems — deep reasoning, complex code, research.<br><em>Claude Opus, GPT-5, Gemini Ultra</em></p></div>
+        <div class="collab"><h3>Balanced / Everyday</h3><p>Most day-to-day work. Best quality-per-second.<br><em>Claude Sonnet, GPT-4o, Gemini Pro</em></p></div>
+        <div class="collab"><h3>Fast / Lightweight</h3><p>Bulk tasks, classification, high-volume automation.<br><em>Claude Haiku</em></p></div>
+        <div class="collab"><h3>Reasoning / Thinking</h3><p>Math, planning, multi-step logic.<br><em>OpenAI o-series, Claude with thinking</em></p></div>
+        <div class="collab"><h3>Multimodal vision</h3><p>Reads images, screenshots, PDFs, diagrams.</p></div>
+        <div class="collab"><h3>Image generation</h3><p>Visual creative work — illustration, mockups.<br><em>Midjourney, DALL·E, Stable Diffusion</em></p></div>
+      </div>
+    </section>
+
+    <section id="vendors" class="section">
+      <span class="part-tag">Part Two · LLMs</span>
+      <h2>Who Makes What</h2>
+      <p class="section-lede">The big labs each have a flavor. Pick the one that fits your work.</p>
+      <div class="collab-grid">
+        <div class="collab"><h3>Anthropic — Claude</h3><p>Coding, writing, agentic tasks, careful and nuanced answers. Strong long-context.</p></div>
+        <div class="collab"><h3>OpenAI — GPT &amp; o-series</h3><p>Broadest ecosystem. Hardest reasoning (o-series). Image generation, voice, video.</p></div>
+        <div class="collab"><h3>Google — Gemini</h3><p>Huge context windows. Deep Workspace, Search, and Android integration.</p></div>
+        <div class="collab"><h3>Meta — Llama</h3><p>Open-weight. Self-hostable for private or on-prem deployments. Free.</p></div>
+        <div class="collab"><h3>xAI — Grok</h3><p>Real-time data from X. Fewer content guardrails.</p></div>
+        <div class="collab"><h3>Mistral &amp; DeepSeek</h3><p>Open-weight alternatives. European data sovereignty (Mistral). Cost-efficient reasoning (DeepSeek).</p></div>
+      </div>
+    </section>
+
+    <section id="limitations" class="section alt">
+      <span class="part-tag">Part Two · LLMs</span>
+      <h2>What LLMs Are Not</h2>
+      <p class="section-lede">The failure modes matter as much as the capabilities.</p>
+      <div class="limit-grid">
+        <div class="limit"><h3>Not a database</h3><p>They predict plausible text, not stored facts.</p></div>
+        <div class="limit"><h3>Hallucinations</h3><p>Confident answers that are wrong.</p></div>
+        <div class="limit"><h3>Knowledge cutoff</h3><p>No real-time awareness without tools.</p></div>
+        <div class="limit"><h3>No persistent memory</h3><p>Each conversation starts fresh by default.</p></div>
+        <div class="limit"><h3>Math is shaky</h3><p>They predict digits, not compute them.</p></div>
+        <div class="limit"><h3>No nuance or taste</h3><p>They only do what you ask. Vague prompts produce mundane, generic output — detail in, quality out.</p></div>
+      </div>
+    </section>
+
+    <section id="workarounds" class="section">
+      <span class="part-tag">Part Two · LLMs</span>
+      <h2>Working With the Limits</h2>
+      <p class="section-lede">How to get good output anyway.</p>
+      <div class="collab-grid">
+        <div class="collab"><h3>Checkpoint often</h3><p>Commit working code frequently. Roll back when AI output goes sideways.</p></div>
+        <div class="collab"><h3>Be detailed &amp; unambiguous</h3><p>Spell out constraints, format, audience, edge cases.</p></div>
+        <div class="collab"><h3>Only relevant context</h3><p>Extra noise confuses the model. Trim ruthlessly.</p></div>
+        <div class="collab"><h3>Show, don't tell</h3><p>Examples beat abstract explanations.</p></div>
+        <div class="collab"><h3>Iterate, don't one-shot</h3><p>Refine through conversation. First draft is rarely the final.</p></div>
+        <div class="collab"><h3>Verify what matters</h3><p>Cross-check facts, code, and math before shipping.</p></div>
+      </div>
+    </section>
+
+    <section id="summary" class="section">
+      <span class="part-tag">Wrap-up</span>
+      <h2>Bringing It Together</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span class="summary-tag git">Git</span>
+          <p>Snapshots your code over time. Lets teams collaborate, experiment, and recover. Universal vocabulary: <code>commit</code>, <code>branch</code>, <code>merge</code>, <em>pull request</em>.</p>
+        </div>
+        <div class="summary-card">
+          <span class="summary-tag llm">LLMs</span>
+          <p>Predict the next token. Broad capability emerges from that one objective. Powerful but probabilistic — human judgment stays in the loop.</p>
+        </div>
+      </div>
+      <p class="closing">Two technologies. Both reshape what one person can build.</p>
+    </section>
+
+    <footer>
+      <p>An interactive primer · Use the side nav to jump around</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
